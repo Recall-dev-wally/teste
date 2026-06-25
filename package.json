@@ -1,0 +1,13 @@
+{
+  "name": "recall-dev",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Recall Consultoria — development project operated under the Recall Harness Engineering framework",
+  "type": "module",
+  "scripts": {
+    "harness:validate": "node scripts/harness-validate.mjs",
+    "harness:new-plan": "node scripts/new-plan.mjs",
+    "compound:check": "node scripts/compound-check.mjs",
+    "harness:compound-check": "node scripts/compound-check.mjs"
+  }
+}
