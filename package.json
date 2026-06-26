@@ -1,8 +1,8 @@
 {
-  "name": "recall-dev",
+  "name": "recall-harness-dev",
   "private": true,
   "version": "0.1.0",
-  "description": "Recall Consultoria — development project operated under the Recall Harness Engineering framework",
+  "description": "Recall Consultoria — Harness Engineering dev/test environment. Validates the Recall Harness framework operating model.",
   "type": "module",
   "scripts": {
     "harness:validate": "node scripts/harness-validate.mjs",

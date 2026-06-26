@@ -4,17 +4,22 @@ Update this document whenever the team materially improves or accepts quality tr
 
 | Area | Score | Notes | Next Action |
 | --- | --- | --- | --- |
-| Architecture | C | Harness scaffold is in place. No application code exists yet; boundaries are not yet tested by real code. | Add first app/package and document actual boundaries. |
-| Testing | C | No tests exist. The project has no source code yet. | Define minimum test coverage expectations when first app is added. |
-| Security | C | No auth, secrets, or external inputs exist yet. Security posture will be established with first deployable app. | Fill in `docs/SECURITY.md` once auth model and external integrations are chosen. |
-| Reliability | C | No runtime exists yet. Reliability concerns will emerge with first deployment. | Define SLOs and alert owners when first service is deployed. |
-| Docs | B | Core Harness docs exist but most are still pending project-specific content. Key architecture and product docs have TODOs. | Complete first-use customization TODOs — requires Wallace to clarify product shape. |
+| Architecture | C | Harness structure is in place. No real app boundaries defined yet. | Define apps/packages once the product shape is agreed with Wallace. |
+| Testing | N/A | No source code exists. No test infrastructure yet. | Define minimum coverage expectations before first feature is merged. |
+| Security | N/A | No runtime, no auth, no secrets. Security posture begins when code is added. | Set up secrets management and auth model before first deploy. |
+| Reliability | N/A | No runtime, no workers, no storage. SLOs are undefined. | Define uptime expectations and failure posture before production. |
+| Docs | B | Harness docs exist and are customized with real context. Core TODOs are explicit and owner-attributed. | Resolve TODOs in ARCHITECTURE.md, PRODUCT_SENSE.md, SECURITY.md, RELIABILITY.md as product shape is defined. |
+
+## Quality Posture Narrative
+
+This is a pre-code harness setup. The Harness operating model is in place: docs, scripts, validation, execution plans, and compound engineering infrastructure are all working. The gaps are by design — they reflect decisions that haven't been made yet, not work that was skipped.
+
+The next quality milestone is: **first real feature merged with tests, a passing security checklist, and a defined reliability posture.**
 
 ## Known Gaps
 
-- `ARCHITECTURE.md`: Technology stack not yet decided (framework, database, auth, hosting).
-- `docs/PRODUCT_SENSE.md`: Primary users, outcomes, and non-goals not yet defined.
-- `docs/SECURITY.md`: Auth model, secrets inventory, and external integration risks not yet known.
-- `docs/RELIABILITY.md`: No SLOs defined; no runtime to monitor yet.
-- `docs/DESIGN.md` and `docs/FRONTEND.md`: No frontend work started.
-- `docs/generated/db-schema.md`: No database schema yet.
+1. No test runner or CI configuration yet (TODO: add once stack is chosen).
+2. No linter/formatter configuration (TODO: add with first package).
+3. No database schema (no database yet).
+4. No deployment pipeline (no application yet).
+5. Harness docs ARCHITECTURE.md, PRODUCT_SENSE.md, SECURITY.md, RELIABILITY.md have open TODOs awaiting product definition from Wallace.

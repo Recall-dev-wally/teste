@@ -1,13 +1,15 @@
 # Generated DB Schema
 
-Generated database schema snapshots or links will live here.
-
 ## Current State
 
-No database has been added to this project yet.
+No database exists in this repository yet. This file will contain generated schema snapshots once a database is added.
 
-TODO(owner: Wallace — needs clarification): Once a database is chosen (e.g., PostgreSQL via Prisma, Drizzle, or raw SQL; MongoDB; SQLite), set up schema generation and update this file. Recommended approach:
+TODO(owner:wallace — clarify: what database will this project use? Options include PostgreSQL, MySQL, SQLite, MongoDB, etc. Once chosen, set up schema generation (e.g., `prisma migrate`, `drizzle-kit`, `pg_dump --schema-only`) and record the command to regenerate this file here.)
 
-- Add a script to `package.json` such as `"db:schema": "..."` that regenerates this file.
-- Run it as part of CI or before opening a PR that touches the data model.
-- Link migration files from this document.
+## Regeneration Command
+
+TODO(owner:wallace — once a database is added, document the command to regenerate this file. Example for Prisma: `npx prisma db pull && npx prisma generate`.)
+
+## Schema Snapshot
+
+*(No schema yet. First snapshot will appear here after the database and ORM are initialized.)*

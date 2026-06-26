@@ -1,12 +1,14 @@
 # Tech Debt Tracker
 
-Record debt with enough detail that another engineer or agent can act on it later.
+Record debt with enough detail that another engineer or agent can act on it later. Include the impact, who owns the decision, and what the concrete next step is.
 
 | Item | Impact | Owner | Next Step |
 | --- | --- | --- | --- |
-| ARCHITECTURE.md: technology stack not chosen | High | Wallace | Decide on framework, database, auth, and hosting — then update `ARCHITECTURE.md` and `docs/SECURITY.md`. |
-| docs/PRODUCT_SENSE.md: primary users and outcomes not defined | High | Wallace | Clarify product shape so product docs can be completed. |
-| docs/SECURITY.md: auth model and secrets inventory missing | High | Wallace | Define auth strategy when first user-facing feature is planned. |
-| docs/RELIABILITY.md: no SLOs or monitoring | Medium | Wallace | Define uptime targets and alert owners when first service is deployed. |
-| docs/generated/db-schema.md: no schema or generator | Medium | Wallace | Add database and schema generation script when data model is decided. |
-| package.json: no build, test, or lint scripts | Medium | Wallace | Add `build`, `test`, and `lint` scripts when first app/package is scaffolded. |
+| `package.json` name and description are still the auto-generated scaffold values | Low | Wallace | Update name and description once the product is named. |
+| `ARCHITECTURE.md` has open TODOs for product shape, stack, apps, and integrations | High | Wallace | Fill in once the product and tech stack are decided. |
+| `docs/PRODUCT_SENSE.md` has open TODOs for end-user persona and outcomes | High | Wallace | Fill in before the first feature is scoped. |
+| `docs/SECURITY.md` has open TODOs for auth model, secrets management, and sensitive data | High | Wallace | Fill in before any runtime code is written. |
+| `docs/RELIABILITY.md` has open TODOs for SLOs, workers, and monitoring | Medium | Wallace | Fill in before the first deploy. |
+| `docs/DESIGN.md` and `docs/FRONTEND.md` have open TODOs for UI framework and design system | Medium | Wallace | Fill in when a frontend is started. |
+| No CI/CD pipeline configured | Medium | Wallace | Add `.github/workflows/` with lint, test, and harness validation once the stack is chosen. |
+| No test infrastructure | Medium | Wallace | Define test runner and minimum coverage before first feature lands. |

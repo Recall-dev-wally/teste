@@ -1,25 +1,32 @@
 # Product Sense
 
-This file captures the product heuristics that guide implementation decisions for Recall Consultoria's development project. Update it when the product direction changes.
+## Primary User
 
-## Primary Users
+**Current state:** Wallace (dev.wallace@recallconsultoria.com.br) is the sole user of this repository. It is an internal Recall Consultoria development environment used to validate the Harness Engineering framework.
 
-TODO(owner: Wallace — needs clarification): Who are the primary users? (e.g., internal Recall consultants, client companies, end users of a SaaS platform)
+TODO(owner:wallace — clarify: who is the end user of the product that will be built in this repo? Define persona, role, and key pain point before the first feature is scoped.)
 
 ## Outcomes That Matter Most
 
-TODO(owner: Wallace — needs clarification): What is the single most important outcome? (e.g., time-to-value for a new client, reliability of data processing, speed of consultant workflow)
+**Current state:** The only outcome that matters right now is a working Harness scaffold — docs customized, validation passing, and an active execution plan in place.
+
+TODO(owner:wallace — clarify: once the product is defined, list the 2–3 outcomes that matter most to the end user. Focus on what changes in the user's world, not what the system does.)
 
 ## Acceptable Tradeoffs
 
-- Complexity in implementation is acceptable when it prevents user-facing data loss.
-- TODO(owner: Wallace — needs clarification): Add product-specific tradeoffs once the product shape is defined.
+- Speed of iteration over completeness: leave explicit TODOs rather than guessing at product decisions.
+- Docs-first development: the operating model and context are more valuable than feature code right now.
 
-## What Must Never Be Optimized at the User's Expense
+TODO(owner:wallace — clarify: what product tradeoffs are acceptable? Speed vs. correctness? Coverage vs. simplicity? Record the team's stance before implementation begins.)
 
-- User data must never be silently lost or corrupted in exchange for implementation convenience.
-- TODO(owner: Wallace — needs clarification): List additional non-negotiable user protections once the product shape is known.
+## What We Should Never Optimize at the User's Expense
+
+- Never delete or overwrite durable context (execution plans, compound notes, architecture decisions) to make the repo look "cleaner".
+- Never skip the pre-mutation gate to move faster — that discipline is why the Harness exists.
+
+TODO(owner:wallace — clarify: what product behaviors or guarantees are non-negotiable for the end user once the product is defined?)
 
 ## Non-Goals
 
-TODO(owner: Wallace — needs clarification): What should this product explicitly not do or not become?
+- This repo is not a production application yet. Do not add feature code before the product shape is agreed.
+- Do not treat the Harness scaffold as the product — it is the operating environment for the product.

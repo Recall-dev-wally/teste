@@ -1,5 +1,7 @@
 # AGENTS.md
 
+> **Context:** This is a Recall Consultoria (Wallace — dev.wallace@recallconsultoria.com.br) development/test repository for the Recall Harness Engineering framework. No production application code exists yet. All product-shape decisions are pending clarification from Wallace. Open TODOs in docs are intentional and owner-attributed — do not guess at product decisions to fill them in.
+
 ## Read Before Major Changes
 
 - [ARCHITECTURE.md](./ARCHITECTURE.md): system boundaries, layering, and ownership.

@@ -1,37 +1,39 @@
 # Reliability
 
-## Current State
+## Current Posture
 
-This project has no runtime or deployed service yet. Reliability expectations, SLOs, and monitoring will be defined here as the first application is built and deployed.
+This repository has no runtime yet. No application processes, workers, scheduled jobs, or storage exist. The reliability posture will be defined as each component is added.
 
-## Expectations
+## Uptime Expectations
 
-TODO(owner: Wallace — needs clarification): Define user-facing uptime and latency expectations once the first service is running.
-
-| Concern | Target | Notes |
-| --- | --- | --- |
-| Uptime | — | TODO |
-| API response p95 | — | TODO |
-| Background job latency | — | TODO |
+TODO(owner:wallace — clarify: once deployed, what uptime is expected? For a client-facing product, define an SLO (e.g., 99.5% monthly uptime). For an internal tool, define acceptable downtime windows.)
 
 ## Background Jobs and Workers
 
-TODO(owner: Wallace — needs clarification): List background jobs, cron tasks, and workers once they exist. Include expected frequency, timeout, and retry behavior.
+TODO(owner:wallace — clarify: will this system have background jobs, scheduled tasks, or queue workers? List each process, its owner, and its acceptable failure mode. Example: "email delivery worker — fail silently and retry up to 3×; alert if queue depth exceeds 1000 for >5 minutes".)
 
 ## Graceful Degradation
 
-TODO(owner: Wallace — needs clarification): Document how the system should behave when upstream dependencies (database, third-party APIs, queues) are unavailable.
+TODO(owner:wallace — clarify: when an upstream dependency fails (database, third-party API, cache), what should the user experience? Define degraded-mode behavior for each critical dependency.)
+
+## Storage and Data Durability
+
+TODO(owner:wallace — clarify: what storage will this system use? Database, object storage, cache? Define backup expectations, retention policies, and data loss tolerance before the first deploy.)
 
 ## Monitoring and Alerting
 
-TODO(owner: Wallace — needs clarification): Define which signals trigger alerts and who responds. Link to dashboards once they exist.
+TODO(owner:wallace — clarify: what observability tooling will be used? Options include structured logs, error tracking (Sentry, Bugsnag), uptime monitoring, application performance monitoring. Define who owns alerts and what escalation paths look like.)
+
+## Rollback Path
+
+TODO(owner:wallace — clarify: how will bad deploys be rolled back? Define the rollback mechanism (revert deploy, feature flag, DB migration reversal) and who has authority to trigger it.)
 
 ## Failure Review Checklist
 
-Before shipping code that touches runtime, jobs, storage, or external providers:
+When reviewing a production incident or a change that touches runtime behavior, ask:
 
 - What is the user-visible blast radius if this fails?
-- Can the action be safely retried (idempotency)?
+- Can the failing action be retried safely (idempotent)?
 - What logs, metrics, or traces confirm the diagnosis?
-- What should alert, and who is on call?
-- Is there a rollback path if the change needs to be reverted?
+- What should have alerted, and who should have responded?
+- Did this failure mode appear in the pre-deploy checklist?

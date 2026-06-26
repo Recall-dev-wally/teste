@@ -1,24 +1,41 @@
-# Recall Dev
+# Recall — Harness Engineering Dev Environment
 
-Development project for **Recall Consultoria**, operated under the [Recall Harness Engineering](./AGENTS.md) framework.
+This repository is a test/development environment used by Recall Consultoria (Wallace) to validate and iterate on the Recall Harness Engineering framework.
+
+## What This Repo Is
+
+A scaffold demonstrating the Harness operating model applied to a clean monorepo. It contains no production application code — its purpose is to establish the framework conventions, scripts, and documentation structure that future product work will build on.
 
 ## Operating Model
 
-- `AGENTS.md` is the top-level table of contents for humans and coding agents — read it before any substantial change.
-- `ARCHITECTURE.md` captures the intended system boundaries and package layout.
-- `docs/` is the versioned system of record for product sense, quality, security, reliability, and active execution plans.
-- `scripts/harness-validate.mjs` checks that the repo still matches this operating model.
+- `AGENTS.md` / `CLAUDE.md`: table of contents for humans and coding agents.
+- `ARCHITECTURE.md`: intended system boundaries and package layout.
+- `docs/`: versioned system of record for product, quality, security, reliability, and active execution plans.
+- `scripts/harness-validate.mjs`: checks that the repo matches the Harness operating model.
+- `scripts/new-plan.mjs`: creates a new execution plan under `docs/exec-plans/active/`.
 
 ## Getting Started
 
 ```bash
-npm run harness:validate        # check repo health
-node scripts/new-plan.mjs "Title"  # open a new execution plan
-npm run compound:check          # verify compound engineering hygiene
+# Validate the Harness scaffold
+npm run harness:validate
+
+# Create a new execution plan
+node scripts/new-plan.mjs "Plan Title"
+
+# Run compound engineering check
+npm run harness:compound-check
 ```
 
-## Project Status
+## Repository Layout
 
-This repo is in early setup. Source code under `apps/` and `packages/` has not been added yet.
+```
+apps/       # deployable applications (none yet)
+packages/   # shared libraries (none yet)
+docs/       # durable context: plans, quality, security, reliability, design
+scripts/    # harness automation and guardrails
+```
 
-TODO(owner: Wallace — needs clarification): What product or service is being built? Describe the app shape so `ARCHITECTURE.md` and `docs/PRODUCT_SENSE.md` can be filled in.
+## TODO
+
+TODO(owner:wallace — clarify: the actual product to be built in this repo. Once defined, update `ARCHITECTURE.md`, `docs/PRODUCT_SENSE.md`, and replace this TODO with a real product description.)

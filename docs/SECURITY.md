@@ -1,42 +1,44 @@
 # Security
 
+## Current Posture
+
+This repository contains no application code, secrets, authentication logic, or external integrations. There is no security surface area yet. The constraints below define what will apply once code is added.
+
 ## Baseline Rules
 
-- Keep secrets out of the repo. Never commit `.env` files, API keys, or credentials.
-- All required environment variables must be documented in this file or in a `.env.example` at the repo root.
-- Validate all external input at system boundaries (API routes, webhooks, file uploads).
-- Prefer allowlists over free-form access when integrating third parties.
-- Record sensitive data flows and storage locations in this file as they are added.
-
-## Current State
-
-This project has no application code or runtime yet. Security concerns will be catalogued here as the product is built.
+- Never commit secrets, tokens, or credentials to the repository. Use environment variables sourced from a secret manager.
+- Validate all external input at system boundaries (HTTP requests, webhook payloads, file uploads, CLI arguments).
+- Prefer allowlists over free-form access when integrating with third-party providers.
+- Document all sensitive data flows and storage locations in this file when they are introduced.
+- All HTTP endpoints that accept data from external callers must authenticate the caller before processing.
 
 ## Environment Variables
 
-TODO(owner: Wallace — needs clarification): List all required environment variables and their purpose once the first app is added. Use this format:
-
-| Variable | Required | Purpose |
-| --- | --- | --- |
-| — | — | TODO |
+TODO(owner:wallace — clarify: what environment variables will this system require? List them here with their purpose and which environments use them. Example: DATABASE_URL, JWT_SECRET, WEBHOOK_SECRET, SMTP_API_KEY.)
 
 ## Auth Model
 
-TODO(owner: Wallace — needs clarification): What authentication and authorization model will be used? (e.g., JWT, OAuth2 via Auth0, session-based, API keys, multi-tenant RBAC)
+TODO(owner:wallace — clarify: how will users authenticate? Options include JWT, session cookies, OAuth, API keys, or a mix. Define the model here before writing any auth code.)
 
-## Sensitive Data Flows
+## Secrets Management
 
-TODO(owner: Wallace — needs clarification): Document any PII, payment, or access-credential data flows once the product shape is known.
+TODO(owner:wallace — clarify: where will production secrets live? Options include .env files (dev only), environment variables in CI/CD, a cloud secret manager (AWS Secrets Manager, GCP Secret Manager, Doppler, etc.). Commit only variable names and documentation here, never values.)
 
-## External Integrations
+## External Inputs and Webhooks
 
-TODO(owner: Wallace — needs clarification): List third-party providers and webhook sources once integrations are defined.
+TODO(owner:wallace — clarify: will this system receive webhook callbacks from external providers? If so, list the provider, the endpoint, and the verification mechanism (HMAC signature, shared secret, IP allowlist) that must be implemented.)
+
+## Sensitive Data
+
+TODO(owner:wallace — clarify: will this system store PII, payment data, or other sensitive data? If yes, document what it is, where it lives, how it is encrypted at rest and in transit, and who can access it.)
 
 ## Review Checklist
 
-- Are auth and permissions enforced at the right boundary?
-- Are secrets and tokens sourced from environment variables or a secret manager, never hardcoded?
-- Are webhook and callback endpoints verifying authenticity (e.g., HMAC signature)?
-- Are redirects and user-controlled URLs constrained to a known allowlist?
-- Are file uploads validated for type, size, and origin before storage?
-- Are agent-accessible endpoints rate-limited and scoped to minimum required permissions?
+- [ ] Are auth and permissions enforced at the right layer boundary?
+- [ ] Are secrets and tokens sourced from environment or secret managers, never from code?
+- [ ] Are webhook and callback endpoints verifying payload authenticity before processing?
+- [ ] Are redirects and user-controlled URLs validated or constrained?
+- [ ] Are file uploads validated for type, size, and destination path?
+- [ ] Are dependency versions pinned and checked for known CVEs?
+- [ ] Are SQL queries parameterized (no string interpolation into queries)?
+- [ ] Are error messages free of internal implementation details?
